@@ -4,152 +4,193 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Conecta Salud</title>
-  <!-- Enlace a la hoja de estilos -->
   <link rel="stylesheet" href="css/estilos.css">
-  <!-- Enlace al JavaScript con defer para ejecutarse tras cargar el HTML -->
   <script src="js/app.js" defer></script>
 </head>
 <body>
 
-  <!-- Barra superior visible solo en móvil (390 px y 320 px) para abrir el menú -->
-  <header class="barra-movil">
-    <button
-      type="button"
-      id="btn-abrir-menu"
-      class="btn-hamburguesa"
-      aria-label="Abrir menú"
-      aria-controls="menu-lateral"
-      aria-expanded="false"
-    >
-      ☰
-    </button>
-  </header>
-
-  <!-- Fondo semitransparente que aparece detrás del menú en móvil -->
-  <div id="overlay-menu" class="overlay-menu" hidden></div>
-
-  <div class="layout">
-    <!-- Menú lateral fijo en escritorio/tablet y desplegable en móvil -->
-    <nav id="menu-lateral" class="menu-lateral" aria-label="Menú principal">
-      <div class="menu-superior">
-        <button
-          type="button"
-          id="btn-menu-interno"
-          class="btn-hamburguesa btn-hamburguesa-interno"
-          aria-label="Abrir menú"
-        >
-          ☰
+  <!-- =======================================================
+       PANTALLA PREVIA: SELECCIÓN DE VISUALIZACIÓN (ROL)
+       ======================================================= -->
+  <section id="pantalla-rol" class="pantalla-rol" aria-labelledby="titulo-rol">
+    <div class="caja-rol">
+      <h1 id="titulo-rol" class="titulo-principal">CONECTA SALUD</h1>
+      <p class="texto-intro">
+        Plataforma digital de acompañamiento médico, consultas especializadas y bienestar.
+        Elige cómo deseas ingresar:
+      </p>
+      <div class="acciones-rol">
+        <button type="button" class="btn-claro btn-rol" data-elegir-rol="paciente">
+          Visualización paciente
         </button>
-
-        <ul class="menu-lista">
-          <li>
-            <a href="#inicio" class="menu-enlace activo" data-pantalla="inicio" aria-current="page">
-              Inicio
-            </a>
-          </li>
-          <li>
-            <a href="#reservar-cita" class="menu-enlace" data-pantalla="reservar-cita">
-              Reservar cita
-            </a>
-          </li>
-          <li>
-            <a href="#mis-citas" class="menu-enlace" data-pantalla="mis-citas">
-              Mis citas
-            </a>
-          </li>
-          <li>
-            <a href="#perfil" class="menu-enlace" data-pantalla="perfil">
-              Perfil
-            </a>
-          </li>
-        </ul>
+        <button type="button" class="btn-claro btn-rol" data-elegir-rol="medico">
+          Visualización médico
+        </button>
       </div>
+    </div>
+  </section>
 
-      <!-- Opción inferior: Ayuda y asistencia con ícono (?) en círculo -->
-      <div class="menu-inferior">
-        <a href="#ayuda" class="menu-enlace menu-ayuda" data-pantalla="ayuda">
-          <span class="icono-ayuda" aria-hidden="true">?</span>
-          <span>Ayuda y asistencia</span>
-        </a>
-      </div>
-    </nav>
+  <!-- =======================================================
+       APLICACIÓN PRINCIPAL (OCULTA HASTA ELEGIR ROL)
+       ======================================================= -->
+  <div id="app-contenedor" class="app-contenedor" hidden>
 
-    <!-- Contenedor principal de las pantallas -->
-    <div class="area-derecha">
-      <main id="contenido-principal" class="contenido-principal">
+    <!-- Barra superior con botón ☰ (siempre funcional) e indicador de rol -->
+    <header class="barra-superior">
+      <button
+        type="button"
+        id="btn-abrir-menu"
+        class="btn-hamburguesa"
+        aria-label="Abrir menú"
+        aria-controls="menu-lateral"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+      <p id="indicador-rol" class="indicador-rol"></p>
+      <button type="button" id="btn-cambiar-rol" class="btn-claro btn-pequeno">
+        Cambiar vista
+      </button>
+    </header>
 
-        <!-- PANTALLA 1: INICIO -->
-        <section id="inicio" class="pantalla pantalla-activa" aria-labelledby="titulo-inicio">
-          <h1 id="titulo-inicio" class="titulo-principal">CONECTA SALUD</h1>
+    <!-- Fondo semitransparente para cerrar el menú en celular -->
+    <div id="overlay-menu" class="overlay-menu" hidden></div>
 
-          <div class="acciones-inicio">
-            <button type="button" class="btn-tarjeta" data-ir="reservar-cita">
-              Reservar citas
-            </button>
-            <button type="button" class="btn-tarjeta" data-ir="mis-citas">
-              Mis citas
-            </button>
-          </div>
+    <div class="layout">
+      <!-- Menú lateral a la izquierda -->
+      <nav id="menu-lateral" class="menu-lateral" aria-label="Menú principal">
+        <div class="menu-superior">
+          <button
+            type="button"
+            id="btn-menu-interno"
+            class="btn-hamburguesa btn-hamburguesa-interno"
+            aria-label="Abrir menú"
+          >
+            ☰
+          </button>
 
-          <!-- Imagen ilustrativa con marcador de posición SVG integrado y alt descriptivo -->
-          <div class="contenedor-imagen">
-            <img
-              class="imagen-ilustrativa"
-              src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220'%3E%3Crect width='400' height='220' fill='%23F0F8FF' stroke='%2340E0D0' stroke-width='6'/%3E%3Cline x1='3' y1='3' x2='397' y2='217' stroke='%2340E0D0' stroke-width='3'/%3E%3Cline x1='397' y1='3' x2='3' y2='217' stroke='%2340E0D0' stroke-width='3'/%3E%3C/svg%3E"
-              alt="Ilustración referencial de acompañamiento médico y bienestar en Conecta Salud"
-              width="400"
-              height="220"
-            >
-          </div>
-        </section>
+          <ul class="menu-lista">
+            <li>
+              <a href="#inicio" class="menu-enlace activo" data-pantalla="inicio" aria-current="page">
+                Inicio
+              </a>
+            </li>
+            <li>
+              <a href="#reservar-cita" class="menu-enlace" data-pantalla="reservar-cita">
+                Reservar cita
+              </a>
+            </li>
+            <li>
+              <a href="#mis-citas" class="menu-enlace" data-pantalla="mis-citas">
+                Mis citas
+              </a>
+            </li>
+            <li>
+              <a href="#perfil" class="menu-enlace" data-pantalla="perfil">
+                Perfil
+              </a>
+            </li>
+          </ul>
+        </div>
 
-        <!-- PANTALLA 2: MIS CITAS (PROFESIONAL DE SALUD) -->
-        <section id="mis-citas" class="pantalla" aria-labelledby="titulo-mis-citas" hidden>
-          <h1 id="titulo-mis-citas" class="titulo-principal">CONECTA SALUD</h1>
-          <h2 class="subtitulo">Próximas citas</h2>
+        <div class="menu-inferior">
+          <a href="#ayuda" class="menu-enlace menu-ayuda" data-pantalla="ayuda">
+            <span class="icono-ayuda" aria-hidden="true">?</span>
+            <span>Ayuda y asistencia</span>
+          </a>
+        </div>
+      </nav>
 
-          <div class="carrusel" aria-label="Carrusel de próximas citas">
-            <button
-              type="button"
-              id="btn-cita-anterior"
-              class="btn-carrusel"
-              aria-label="Cita anterior"
-              disabled
-            >
-              &lt;
-            </button>
+      <!-- Área principal de contenido -->
+      <div class="area-derecha">
+        <main id="contenido-principal" class="contenido-principal">
 
-            <div class="carrusel-tarjetas" aria-live="polite">
-              <article class="tarjeta-cita tarjeta-visible">
-                <p class="cita-horario">VIE 10:00 a 10:30</p>
-                <p class="cita-paciente">Paciente: Paolo Guerrero</p>
-              </article>
+          <!-- PANTALLA 1: INICIO -->
+          <section id="inicio" class="pantalla pantalla-activa" aria-labelledby="titulo-inicio">
+            <h1 id="titulo-inicio" class="titulo-principal">CONECTA SALUD</h1>
 
-              <article class="tarjeta-cita" hidden>
-                <p class="cita-horario">VIE 11:00 a 11:30</p>
-                <p class="cita-paciente">Paciente: María Fernanda López</p>
-              </article>
-
-              <article class="tarjeta-cita" hidden>
-                <p class="cita-horario">SÁB 09:00 a 09:30</p>
-                <p class="cita-paciente">Paciente: Carlos Mendoza</p>
-              </article>
+            <div class="acciones-inicio">
+              <button type="button" class="btn-claro btn-tarjeta" data-ir="reservar-cita">
+                Reservar citas
+              </button>
+              <button type="button" class="btn-claro btn-tarjeta" data-ir="mis-citas">
+                Mis citas
+              </button>
             </div>
 
-            <button
-              type="button"
-              id="btn-cita-siguiente"
-              class="btn-carrusel"
-              aria-label="Cita siguiente"
-            >
-              &gt;
-            </button>
-          </div>
-        </section>
+            <div class="contenedor-imagen">
+              <img
+                class="imagen-ilustrativa"
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220'%3E%3Crect width='400' height='220' fill='%23F0F8FF' stroke='%2340E0D0' stroke-width='6'/%3E%3Cline x1='3' y1='3' x2='397' y2='217' stroke='%2340E0D0' stroke-width='3'/%3E%3Cline x1='397' y1='3' x2='3' y2='217' stroke='%2340E0D0' stroke-width='3'/%3E%3C/svg%3E"
+                alt="Ilustración referencial de acompañamiento médico y bienestar en Conecta Salud"
+                width="400"
+                height="220"
+              >
+            </div>
+          </section>
 
-        <!-- PANTALLA 3: RESERVAR CITA (PACIENTE) -->
-        <section id="reservar-cita" class="pantalla" aria-labelledby="titulo-reservar" hidden>
-          <h1 id="titulo-reservar" class="titulo-principal">Elige tu médico:</h1>
+          <!-- PANTALLA 2: MIS CITAS -->
+          <section id="mis-citas" class="pantalla" aria-labelledby="titulo-mis-citas" hidden>
+            <h1 id="titulo-mis-citas" class="titulo-principal">CONECTA SALUD</h1>
+            <h2 id="subtitulo-mis-citas" class="subtitulo">Próximas citas</h2>
 
-          <div class="filtros-medico" role="group" aria-label="Opciones para elegir médico">
-            <button type
+            <div class="carrusel" aria-label="Carrusel de próximas citas">
+              <button
+                type="button"
+                id="btn-cita-anterior"
+                class="btn-claro btn-carrusel"
+                aria-label="Cita anterior"
+                disabled
+              >
+                &lt;
+              </button>
+
+              <!-- Las tarjetas se cargan dinámicamente según el rol elegido -->
+              <div id="carrusel-tarjetas" class="carrusel-tarjetas" aria-live="polite"></div>
+
+              <button
+                type="button"
+                id="btn-cita-siguiente"
+                class="btn-claro btn-carrusel"
+                aria-label="Cita siguiente"
+              >
+                &gt;
+              </button>
+            </div>
+
+            <p id="contador-citas" class="contador-citas"></p>
+          </section>
+
+          <!-- PANTALLA 3: RESERVAR CITA -->
+          <section id="reservar-cita" class="pantalla" aria-labelledby="titulo-reservar" hidden>
+            <h1 id="titulo-reservar" class="titulo-principal">Elige tu médico:</h1>
+
+            <div class="filtros-medico" role="group" aria-label="Opciones para elegir médico">
+              <button
+                type="button"
+                id="btn-por-especialidad"
+                class="btn-claro btn-pildora"
+                aria-pressed="false"
+              >
+                Por especialidad
+              </button>
+              <button
+                type="button"
+                id="btn-por-nombre"
+                class="btn-claro btn-pildora"
+                aria-pressed="false"
+              >
+                Por nombre
+              </button>
+            </div>
+
+            <!-- Panel interactivo: Flujo POR ESPECIALIDAD -->
+            <div id="panel-especialidad" class="panel-reserva" hidden>
+              <div class="paso-reserva">
+                <h2 class="titulo-paso">1. Elige una especialidad</h2>
+                <div id="lista-especialidades" class="grid-opciones"></div>
+              </div>
+
+              <div id="paso-medicos-esp" class="paso-reserva" hidden>
+                <h2 class="titulo-paso">2. Elige tu médico</h2>
+                <div id="
